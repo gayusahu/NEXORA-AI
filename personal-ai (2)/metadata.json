@@ -1,0 +1,6 @@
+{
+  "name": "PERSONA AI",
+  "description": "Your Own AI. Your Own Digital World. A personal AI operating system featuring a customizable voice assistant, modular dashboards, encrypted Private Vault, AI Second Brain, document intelligence, nightly reviews, System Guardian, and workflow automation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

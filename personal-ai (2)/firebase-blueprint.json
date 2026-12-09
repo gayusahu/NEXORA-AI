@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Isolated per-user profile, assistant configuration, dashboard layout, accessibility, privacy, vault verifier, and digital twin preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "assistantName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "wakeWord": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "voiceSpeed": { "type": "number" },
+        "voiceVolume": { "type": "number" },
+        "voiceAutoSpeak": { "type": "boolean" },
+        "wakeWordEnabled": { "type": "boolean" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "accentColor": { "type": "string", "enum": ["cobalt", "emerald", "amber", "slate", "indigo"] },
+        "fontSize": { "type": "string", "enum": ["sm", "base", "lg"] },
+        "highContrast": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "dashboardTemplate": { "type": "string", "enum": ["personal", "student", "business", "developer", "productivity", "accessibility", "custom"] },
+        "activeWorkspace": { "type": "string", "enum": ["personal", "study", "work", "coding", "business"] },
+        "widgets": { "type": "array", "description": "Ordered list of enabled widget IDs (max 16)." },
+        "shortcuts": { "type": "array", "description": "User-pinned quick shortcuts (max 8)." },
+        "onboardingCompleted": { "type": "boolean" },
+        "nightlyReviewTime": { "type": "string", "maxLength": 10 },
+        "monthlyBudget": { "type": "number" },
+        "monitoringEnabled": { "type": "boolean" },
+        "trackingPaused": { "type": "boolean" },
+        "vaultSalt": { "type": "string", "maxLength": 200 },
+        "vaultVerifier": { "type": "string", "maxLength": 600 },
+        "vaultAutoLockMinutes": { "type": "number" },
+        "digitalTwinBio": { "type": "string", "maxLength": 800 },
+        "workStyle": { "type": "string", "maxLength": 200 },
+        "studyStyle": { "type": "string", "maxLength": 200 },
+        "emergencyName": { "type": "string", "maxLength": 120 },
+        "emergencyContact": { "type": "string", "maxLength": 120 },
+        "emergencyNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "displayName", "assistantName", "wakeWord", "preferredLanguage", "theme", "dashboardTemplate", "activeWorkspace", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved AI Second Brain memory entry distinguishing facts, preferences, ideas, references, and context.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["fact", "preference", "idea", "document_ref", "context"] },
+        "source": { "type": "string", "maxLength": 120 },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "content", "category", "source", "pinned", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Smart reminder with recurrence, priority, due date, and status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "dueAt": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "recurrence": { "type": "string", "enum": ["once", "daily", "weekly", "monthly"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "snoozed"] },
+        "category": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "notes", "dueAt", "recurrence", "priority", "status", "category", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Workspace-scoped personal task.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "workspace": { "type": "string", "enum": ["personal", "study", "work", "coding", "business"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "done"] },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "workspace", "priority", "status", "dueDate", "createdAt", "updatedAt"]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "User-reported or workspace-logged daily activity record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["study", "work", "project", "meeting", "task", "note", "other"] },
+        "durationMinutes": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "activityDate": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "source": { "type": "string", "enum": ["manual", "assistant", "workspace"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "durationMinutes", "notes", "activityDate", "source", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "AES-256-GCM client-side encrypted private vault record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["document", "note", "credential", "record", "memory", "media"] },
+        "fileType": { "type": "string", "maxLength": 80 },
+        "sizeBytes": { "type": "number" },
+        "ciphertext": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "iv": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "fileType", "sizeBytes", "ciphertext", "iv", "createdAt", "updatedAt"]
+    },
+    "DocumentItem": {
+      "title": "DocumentItem",
+      "description": "Uploaded document metadata, text excerpt, AI summary, and duplicate detection hash.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "folder": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fileType": { "type": "string", "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "contentText": { "type": "string", "maxLength": 200000 },
+        "summary": { "type": "string", "maxLength": 8000 },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "tags": { "type": "array", "description": "Up to 8 category tags." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "folder", "fileType", "sizeBytes", "contentText", "summary", "contentHash", "tags", "createdAt", "updatedAt"]
+    },
+    "GoalItem": {
+      "title": "GoalItem",
+      "description": "Daily, weekly, monthly goal or recurring habit tracker item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "horizon": { "type": "string", "enum": ["daily", "weekly", "monthly", "habit"] },
+        "targetValue": { "type": "number" },
+        "currentValue": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "streak": { "type": "number" },
+        "lastCheckedDate": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["active", "completed", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "horizon", "targetValue", "currentValue", "unit", "streak", "lastCheckedDate", "status", "createdAt", "updatedAt"]
+    },
+    "ExpenseItem": {
+      "title": "ExpenseItem",
+      "description": "Manual personal expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "enum": ["food", "transport", "education", "utilities", "software", "health", "other"] },
+        "expenseDate": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "amount", "category", "expenseDate", "notes", "createdAt", "updatedAt"]
+    },
+    "WorkflowItem": {
+      "title": "WorkflowItem",
+      "description": "User-defined automated workflow or custom AI skill.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["workflow", "skill"] },
+        "triggerType": { "type": "string", "enum": ["schedule", "voice", "event", "manual"] },
+        "triggerValue": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "actions": { "type": "array", "description": "Up to 10 approved action step labels." },
+        "enabled": { "type": "boolean" },
+        "requireConfirmation": { "type": "boolean" },
+        "lastRunAt": { "type": "string", "maxLength": 64 },
+        "runCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "kind", "triggerType", "triggerValue", "actions", "enabled", "requireConfirmation", "lastRunAt", "runCount", "createdAt", "updatedAt"]
+    },
+    "ReviewItem": {
+      "title": "ReviewItem",
+      "description": "Nightly AI Review report and daily personal journal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewDate": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "summary": { "type": "string", "maxLength": 8000 },
+        "journalNotes": { "type": "string", "maxLength": 4000 },
+        "completedCount": { "type": "number" },
+        "pendingCount": { "type": "number" },
+        "gapsNoted": { "type": "string", "maxLength": 2000 },
+        "tomorrowPlan": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reviewDate", "summary", "journalNotes", "completedCount", "pendingCount", "gapsNoted", "tomorrowPlan", "createdAt", "updatedAt"]
+    },
+    "AuditLogItem": {
+      "title": "AuditLogItem",
+      "description": "Append-only security, vault, permission, and AI access audit event.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["auth", "vault", "permission", "guardian", "ai_access", "workflow", "system"] },
+        "severity": { "type": "string", "enum": ["info", "warning", "alert"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "eventType", "category", "severity", "summary", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persistent conversation message with the user's personal AI assistant or specialized agent.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "agent": { "type": "string", "enum": ["personal", "study", "work", "research", "security"] },
+        "language": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content", "agent", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, assistant customization, dashboard configuration, vault verifier, and privacy controls."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User's private AI Second Brain memory records."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "User's smart reminders."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User's workspace tasks."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItem" },
+      "description": "User's daily activity log."
+    },
+    "/users/{userId}/vault/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "User's client-side AES-256-GCM encrypted private vault items."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentItem" },
+      "description": "User's uploaded documents and AI summaries."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/GoalItem" },
+      "description": "User's daily/weekly/monthly goals and habits."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseItem" },
+      "description": "User's manual personal expenses."
+    },
+    "/users/{userId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/WorkflowItem" },
+      "description": "User's custom workflows and AI skills."
+    },
+    "/users/{userId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewItem" },
+      "description": "User's nightly AI reviews and daily journal entries."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogItem" },
+      "description": "Append-only security, vault, and AI access audit trail."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User's personal AI assistant and specialized agent conversation messages."
+    }
+  }
+}
